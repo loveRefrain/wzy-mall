@@ -3,16 +3,16 @@ package com.wzy.mall.product.controller;
 import java.util.Arrays;
 import java.util.Map;
 
-import com.msb.common.valid.groups.AddGroupsInterface;
-import com.msb.common.valid.groups.UpdateGroupsInterface;
+import com.wzy.common.valid.groups.AddGroupsInterface;
+import com.wzy.common.valid.groups.UpdateGroupsInterface;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import com.wzy.mall.product.entity.BrandEntity;
 import com.wzy.mall.product.service.BrandService;
-import com.msb.common.utils.PageUtils;
-import com.msb.common.utils.R;
+import com.wzy.common.utils.PageUtils;
+import com.wzy.common.utils.R;
 
 
 /**

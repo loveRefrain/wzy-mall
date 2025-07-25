@@ -1,7 +1,7 @@
 package com.wzy.mall.controller;
 
-import com.msb.common.constant.AuthConstant;
-import com.msb.common.vo.MemberVO;
+import com.wzy.common.constant.AuthConstant;
+import com.wzy.common.vo.MemberVO;
 import com.wzy.mall.service.ICartService;
 import com.wzy.mall.vo.Cart;
 import com.wzy.mall.vo.CartItem;

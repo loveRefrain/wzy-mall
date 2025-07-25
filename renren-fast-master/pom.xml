@@ -51,11 +51,7 @@
 	</properties>
 
 	<dependencies>
-		<dependency>
-			<groupId>com.wzy.mall</groupId>
-			<artifactId>mall-commons</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
-		</dependency>
+		<!-- 移除对mall-commons的依赖，使用自己的公共模块 -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>

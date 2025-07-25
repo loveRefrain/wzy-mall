@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.wzy.mall.product.entity.ProductAttrValueEntity;
 import com.wzy.mall.product.service.ProductAttrValueService;
-import com.msb.common.utils.PageUtils;
-import com.msb.common.utils.R;
+import com.wzy.common.utils.PageUtils;
+import com.wzy.common.utils.R;
 
 
 

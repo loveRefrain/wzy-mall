@@ -1,8 +1,8 @@
 package com.wzy.mall.ware.service.impl;
 
-import com.msb.common.dto.SkuHasStockDto;
-import com.msb.common.exception.NoStockExecption;
-import com.msb.common.utils.R;
+import com.wzy.common.dto.SkuHasStockDto;
+import com.wzy.common.exception.NoStockExecption;
+import com.wzy.common.utils.R;
 import com.wzy.mall.ware.feign.ProductFeignService;
 import com.wzy.mall.ware.vo.OrderItemVo;
 import com.wzy.mall.ware.vo.WareSkuLockVO;
@@ -17,8 +17,8 @@ import java.util.stream.Collectors;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.msb.common.utils.PageUtils;
-import com.msb.common.utils.Query;
+import com.wzy.common.utils.PageUtils;
+import com.wzy.common.utils.Query;
 
 import com.wzy.mall.ware.dao.WareSkuDao;
 import com.wzy.mall.ware.entity.WareSkuEntity;

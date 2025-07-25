@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.wzy.mall.product.entity.SpuInfoDescEntity;
 import com.wzy.mall.product.service.SpuInfoDescService;
-import com.msb.common.utils.PageUtils;
-import com.msb.common.utils.R;
+import com.wzy.common.utils.PageUtils;
+import com.wzy.common.utils.R;
 
 
 

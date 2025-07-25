@@ -1,11 +1,11 @@
 package com.wzy.mall.contoller;
 
 import com.alibaba.fastjson.JSON;
-import com.msb.common.constant.AuthConstant;
-import com.msb.common.constant.SMSConstant;
-import com.msb.common.exception.BizCodeEnume;
-import com.msb.common.utils.R;
-import com.msb.common.vo.MemberVO;
+import com.wzy.common.constant.AuthConstant;
+import com.wzy.common.constant.SMSConstant;
+import com.wzy.common.exception.BizCodeEnume;
+import com.wzy.common.utils.R;
+import com.wzy.common.vo.MemberVO;
 import com.wzy.mall.feign.MemberFeginService;
 import com.wzy.mall.feign.ThirdPartFeginService;
 import com.wzy.mall.vo.LoginVo;

@@ -1,7 +1,7 @@
 package com.wzy.mall.product.service.impl;
 
 import com.alibaba.fastjson.JSON;
-import com.msb.common.utils.R;
+import com.wzy.common.utils.R;
 import com.wzy.mall.product.entity.SkuImagesEntity;
 import com.wzy.mall.product.entity.SpuInfoDescEntity;
 import com.wzy.mall.product.fegin.SeckillFeignService;
@@ -28,8 +28,8 @@ import java.util.concurrent.ThreadPoolExecutor;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.msb.common.utils.PageUtils;
-import com.msb.common.utils.Query;
+import com.wzy.common.utils.PageUtils;
+import com.wzy.common.utils.Query;
 
 import com.wzy.mall.product.dao.SkuInfoDao;
 import com.wzy.mall.product.entity.SkuInfoEntity;

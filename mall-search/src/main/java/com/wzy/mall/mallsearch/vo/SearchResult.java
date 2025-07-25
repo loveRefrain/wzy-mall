@@ -1,6 +1,6 @@
 package com.wzy.mall.mallsearch.vo;
 
-import com.msb.common.dto.es.SkuESModel;
+import com.wzy.common.dto.es.SkuESModel;
 import lombok.Data;
 
 import java.util.List;

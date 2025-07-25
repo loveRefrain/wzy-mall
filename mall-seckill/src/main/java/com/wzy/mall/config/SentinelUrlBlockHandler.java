@@ -3,7 +3,7 @@ package com.wzy.mall.config;
 import com.alibaba.csp.sentinel.adapter.spring.webmvc.callback.BlockExceptionHandler;
 import com.alibaba.csp.sentinel.slots.block.BlockException;
 import com.alibaba.fastjson.JSON;
-import com.msb.common.utils.R;
+import com.wzy.common.utils.R;
 import org.springframework.stereotype.Component;
 
 import javax.servlet.http.HttpServletRequest;

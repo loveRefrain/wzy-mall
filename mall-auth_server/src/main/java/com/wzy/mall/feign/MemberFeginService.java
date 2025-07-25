@@ -1,6 +1,6 @@
 package com.wzy.mall.feign;
 
-import com.msb.common.utils.R;
+import com.wzy.common.utils.R;
 import com.wzy.mall.vo.LoginVo;
 import com.wzy.mall.vo.SocialUser;
 import com.wzy.mall.vo.UserRegisterVo;

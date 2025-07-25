@@ -2,7 +2,7 @@ package com.wzy.mall.member.service.impl;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
-import com.msb.common.utils.HttpUtils;
+import com.wzy.common.utils.HttpUtils;
 import com.wzy.mall.member.entity.MemberLevelEntity;
 import com.wzy.mall.member.exception.PhoneExsitExecption;
 import com.wzy.mall.member.exception.UsernameExsitException;
@@ -23,8 +23,8 @@ import java.util.Map;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.msb.common.utils.PageUtils;
-import com.msb.common.utils.Query;
+import com.wzy.common.utils.PageUtils;
+import com.wzy.common.utils.Query;
 
 import com.wzy.mall.member.dao.MemberDao;
 import com.wzy.mall.member.entity.MemberEntity;

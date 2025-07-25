@@ -1,6 +1,6 @@
 package com.wzy.mall.mallsearch.service;
 
-import com.msb.common.dto.es.SkuESModel;
+import com.wzy.common.dto.es.SkuESModel;
 
 import java.io.IOException;
 import java.util.List;

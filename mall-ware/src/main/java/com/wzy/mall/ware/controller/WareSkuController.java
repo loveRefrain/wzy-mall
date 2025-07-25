@@ -4,17 +4,17 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-import com.msb.common.dto.SkuHasStockDto;
-import com.msb.common.exception.BizCodeEnume;
-import com.msb.common.exception.NoStockExecption;
+import com.wzy.common.dto.SkuHasStockDto;
+import com.wzy.common.exception.BizCodeEnume;
+import com.wzy.common.exception.NoStockExecption;
 import com.wzy.mall.ware.vo.WareSkuLockVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import com.wzy.mall.ware.entity.WareSkuEntity;
 import com.wzy.mall.ware.service.WareSkuService;
-import com.msb.common.utils.PageUtils;
-import com.msb.common.utils.R;
+import com.wzy.common.utils.PageUtils;
+import com.wzy.common.utils.R;
 
 
 

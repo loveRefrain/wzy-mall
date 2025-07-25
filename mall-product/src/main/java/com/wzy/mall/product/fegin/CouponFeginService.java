@@ -1,8 +1,8 @@
 package com.wzy.mall.product.fegin;
 
-import com.msb.common.dto.SkuReductionDTO;
-import com.msb.common.dto.SpuBoundsDTO;
-import com.msb.common.utils.R;
+import com.wzy.common.dto.SkuReductionDTO;
+import com.wzy.common.dto.SpuBoundsDTO;
+import com.wzy.common.utils.R;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

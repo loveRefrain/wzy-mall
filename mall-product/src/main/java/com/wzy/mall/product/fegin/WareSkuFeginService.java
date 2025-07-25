@@ -1,6 +1,6 @@
 package com.wzy.mall.product.fegin;
 
-import com.msb.common.dto.SkuHasStockDto;
+import com.wzy.common.dto.SkuHasStockDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

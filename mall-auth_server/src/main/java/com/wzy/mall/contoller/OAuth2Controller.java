@@ -1,10 +1,10 @@
 package com.wzy.mall.contoller;
 
 import com.alibaba.fastjson.JSON;
-import com.msb.common.constant.AuthConstant;
-import com.msb.common.utils.HttpUtils;
-import com.msb.common.utils.R;
-import com.msb.common.vo.MemberVO;
+import com.wzy.common.constant.AuthConstant;
+import com.wzy.common.utils.HttpUtils;
+import com.wzy.common.utils.R;
+import com.wzy.common.vo.MemberVO;
 import com.wzy.mall.feign.MemberFeginService;
 import com.wzy.mall.vo.SocialUser;
 import org.apache.http.HttpEntity;

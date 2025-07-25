@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.*;
 
 import com.wzy.mall.member.entity.MemberReceiveAddressEntity;
 import com.wzy.mall.member.service.MemberReceiveAddressService;
-import com.msb.common.utils.PageUtils;
-import com.msb.common.utils.R;
+import com.wzy.common.utils.PageUtils;
+import com.wzy.common.utils.R;
 
 
 

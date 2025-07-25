@@ -1,7 +1,7 @@
 package com.wzy.mall.controller;
 
 import com.alibaba.fastjson.JSON;
-import com.msb.common.utils.R;
+import com.wzy.common.utils.R;
 import com.wzy.mall.dto.SeckillSkuRedisDto;
 import com.wzy.mall.service.SeckillService;
 import org.apache.skywalking.apm.toolkit.trace.Trace;

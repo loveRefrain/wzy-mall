@@ -1,7 +1,7 @@
 package com.wzy.mall.interceptor;
 
-import com.msb.common.constant.AuthConstant;
-import com.msb.common.vo.MemberVO;
+import com.wzy.common.constant.AuthConstant;
+import com.wzy.common.vo.MemberVO;
 import org.springframework.util.AntPathMatcher;
 import org.springframework.web.servlet.HandlerInterceptor;
 

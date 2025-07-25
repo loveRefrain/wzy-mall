@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.Map;
 
 import com.alibaba.fastjson.JSON;
-import com.msb.common.exception.BizCodeEnume;
+import com.wzy.common.exception.BizCodeEnume;
 import com.wzy.mall.member.exception.PhoneExsitExecption;
 import com.wzy.mall.member.exception.UsernameExsitException;
 import com.wzy.mall.member.vo.MemberLoginVO;
@@ -15,8 +15,8 @@ import org.springframework.web.bind.annotation.*;
 
 import com.wzy.mall.member.entity.MemberEntity;
 import com.wzy.mall.member.service.MemberService;
-import com.msb.common.utils.PageUtils;
-import com.msb.common.utils.R;
+import com.wzy.common.utils.PageUtils;
+import com.wzy.common.utils.R;
 
 
 

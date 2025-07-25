@@ -18,7 +18,7 @@ import org.springframework.session.data.redis.config.annotation.web.http.EnableR
 @SpringBootApplication
 // 指定Mapper接口对应的路径
 @MapperScan("com.wzy.mall.product.dao")
-@ComponentScan(basePackages = "com.msb")
+@ComponentScan(basePackages = "com.wzy")
 public class MallProductApplication {
 
     public static void main(String[] args) {

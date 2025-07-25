@@ -1,7 +1,7 @@
 package com.wzy.mall.mallsearch.service.impl;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.msb.common.dto.es.SkuESModel;
+import com.wzy.common.dto.es.SkuESModel;
 import com.wzy.mall.mallsearch.config.MallElasticSearchConfiguration;
 import com.wzy.mall.mallsearch.constant.ESConstant;
 import com.wzy.mall.mallsearch.service.ElasticSearchSaveService;

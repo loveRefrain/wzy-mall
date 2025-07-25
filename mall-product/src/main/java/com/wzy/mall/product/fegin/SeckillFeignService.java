@@ -1,6 +1,6 @@
 package com.wzy.mall.product.fegin;
 
-import com.msb.common.utils.R;
+import com.wzy.common.utils.R;
 import com.wzy.mall.product.fegin.fallback.SeckillFeignServiceFallback;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;

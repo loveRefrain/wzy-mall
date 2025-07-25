@@ -1,8 +1,8 @@
 package com.wzy.mall.mallsearch.controller;
 
-import com.msb.common.dto.es.SkuESModel;
-import com.msb.common.exception.BizCodeEnume;
-import com.msb.common.utils.R;
+import com.wzy.common.dto.es.SkuESModel;
+import com.wzy.common.exception.BizCodeEnume;
+import com.wzy.common.utils.R;
 import com.wzy.mall.mallsearch.service.ElasticSearchSaveService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;

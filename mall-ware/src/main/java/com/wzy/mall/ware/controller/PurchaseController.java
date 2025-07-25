@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.*;
 
 import com.wzy.mall.ware.entity.PurchaseEntity;
 import com.wzy.mall.ware.service.PurchaseService;
-import com.msb.common.utils.PageUtils;
-import com.msb.common.utils.R;
+import com.wzy.common.utils.PageUtils;
+import com.wzy.common.utils.R;
 
 
 

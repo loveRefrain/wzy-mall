@@ -5,9 +5,9 @@ import com.baomidou.mybatisplus.annotation.TableName;
 
 import java.io.Serializable;
 
-import com.msb.common.valid.ListValue;
-import com.msb.common.valid.groups.AddGroupsInterface;
-import com.msb.common.valid.groups.UpdateGroupsInterface;
+import com.wzy.common.valid.ListValue;
+import com.wzy.common.valid.groups.AddGroupsInterface;
+import com.wzy.common.valid.groups.UpdateGroupsInterface;
 import lombok.Data;
 import org.hibernate.validator.constraints.URL;
 

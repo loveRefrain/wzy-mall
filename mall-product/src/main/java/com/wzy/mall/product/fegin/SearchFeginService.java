@@ -1,7 +1,7 @@
 package com.wzy.mall.product.fegin;
 
-import com.msb.common.dto.es.SkuESModel;
-import com.msb.common.utils.R;
+import com.wzy.common.dto.es.SkuESModel;
+import com.wzy.common.utils.R;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

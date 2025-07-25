@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.wzy.mall.coupon.entity.CouponEntity;
 import com.wzy.mall.coupon.service.CouponService;
-import com.msb.common.utils.PageUtils;
-import com.msb.common.utils.R;
+import com.wzy.common.utils.PageUtils;
+import com.wzy.common.utils.R;
 
 
 

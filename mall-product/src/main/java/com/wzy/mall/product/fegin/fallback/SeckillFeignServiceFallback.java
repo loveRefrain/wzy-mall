@@ -1,7 +1,7 @@
 package com.wzy.mall.product.fegin.fallback;
 
-import com.msb.common.exception.BizCodeEnume;
-import com.msb.common.utils.R;
+import com.wzy.common.exception.BizCodeEnume;
+import com.wzy.common.utils.R;
 import com.wzy.mall.product.fegin.SeckillFeignService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;

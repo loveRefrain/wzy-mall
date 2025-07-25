@@ -1,7 +1,7 @@
 package com.wzy.mall.product.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
-import com.msb.common.constant.ProductConstant;
+import com.wzy.common.constant.ProductConstant;
 import com.wzy.mall.product.dao.AttrAttrgroupRelationDao;
 import com.wzy.mall.product.dao.AttrGroupDao;
 import com.wzy.mall.product.entity.*;
@@ -29,8 +29,8 @@ import java.util.stream.Collectors;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.msb.common.utils.PageUtils;
-import com.msb.common.utils.Query;
+import com.wzy.common.utils.PageUtils;
+import com.wzy.common.utils.Query;
 
 import com.wzy.mall.product.dao.AttrDao;
 import org.springframework.transaction.annotation.Transactional;

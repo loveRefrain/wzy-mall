@@ -1,8 +1,8 @@
 package com.wzy.mall.coupon.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.msb.common.dto.SkuReductionDTO;
-import com.msb.common.utils.PageUtils;
+import com.wzy.common.dto.SkuReductionDTO;
+import com.wzy.common.utils.PageUtils;
 import com.wzy.mall.coupon.entity.SkuFullReductionEntity;
 
 import java.util.Map;

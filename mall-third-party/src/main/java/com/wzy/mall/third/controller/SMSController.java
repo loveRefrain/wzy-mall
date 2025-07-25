@@ -1,6 +1,6 @@
 package com.wzy.mall.third.controller;
 
-import com.msb.common.utils.R;
+import com.wzy.common.utils.R;
 import com.wzy.mall.third.utils.SmsComponent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;

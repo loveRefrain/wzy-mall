@@ -1,13 +1,13 @@
 package com.wzy.mall.product.service.impl;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.msb.common.constant.ProductConstant;
-import com.msb.common.dto.MemberPrice;
-import com.msb.common.dto.SkuHasStockDto;
-import com.msb.common.dto.SkuReductionDTO;
-import com.msb.common.dto.SpuBoundsDTO;
-import com.msb.common.dto.es.SkuESModel;
-import com.msb.common.utils.R;
+import com.wzy.common.constant.ProductConstant;
+import com.wzy.common.dto.MemberPrice;
+import com.wzy.common.dto.SkuHasStockDto;
+import com.wzy.common.dto.SkuReductionDTO;
+import com.wzy.common.dto.SpuBoundsDTO;
+import com.wzy.common.dto.es.SkuESModel;
+import com.wzy.common.utils.R;
 import com.wzy.mall.product.entity.*;
 import com.wzy.mall.product.entity.*;
 import com.wzy.mall.product.fegin.CouponFeginService;
@@ -32,8 +32,8 @@ import java.util.stream.Collectors;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.msb.common.utils.PageUtils;
-import com.msb.common.utils.Query;
+import com.wzy.common.utils.PageUtils;
+import com.wzy.common.utils.Query;
 
 import com.wzy.mall.product.dao.SpuInfoDao;
 import org.springframework.transaction.annotation.Transactional;

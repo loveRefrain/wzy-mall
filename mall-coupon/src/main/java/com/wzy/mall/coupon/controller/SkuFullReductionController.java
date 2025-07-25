@@ -3,14 +3,14 @@ package com.wzy.mall.coupon.controller;
 import java.util.Arrays;
 import java.util.Map;
 
-import com.msb.common.dto.SkuReductionDTO;
+import com.wzy.common.dto.SkuReductionDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import com.wzy.mall.coupon.entity.SkuFullReductionEntity;
 import com.wzy.mall.coupon.service.SkuFullReductionService;
-import com.msb.common.utils.PageUtils;
-import com.msb.common.utils.R;
+import com.wzy.common.utils.PageUtils;
+import com.wzy.common.utils.R;
 
 
 

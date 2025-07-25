@@ -1,7 +1,7 @@
 package com.wzy.mall.ware.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.msb.common.utils.PageUtils;
+import com.wzy.common.utils.PageUtils;
 import com.wzy.mall.ware.entity.WareInfoEntity;
 
 import java.util.Map;
