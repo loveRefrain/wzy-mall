@@ -12,12 +12,12 @@ import org.springframework.session.data.redis.config.annotation.web.http.EnableR
 
 @EnableRedisHttpSession
 @EnableCaching
-@EnableFeignClients(basePackages = "com.msb.mall.product.fegin")
+@EnableFeignClients(basePackages = "com.wzy.mall.product.fegin")
 // 放开注册中心
 @EnableDiscoveryClient
 @SpringBootApplication
 // 指定Mapper接口对应的路径
-@MapperScan("com.msb.mall.product.dao")
+@MapperScan("com.wzy.mall.product.dao")
 @ComponentScan(basePackages = "com.msb")
 public class MallProductApplication {
 

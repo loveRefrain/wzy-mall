@@ -1,4 +1,4 @@
-package com.msb.mall.ware;
+package com.wzy.mall.ware;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

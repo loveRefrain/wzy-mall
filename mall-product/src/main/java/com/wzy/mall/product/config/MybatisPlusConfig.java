@@ -9,7 +9,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 @Configuration
 @EnableTransactionManagement // 开启事务
-@MapperScan("com.msb.mall.product.dao")
+@MapperScan("com.wzy.mall.product.dao")
 public class MybatisPlusConfig {
 
     // 旧版

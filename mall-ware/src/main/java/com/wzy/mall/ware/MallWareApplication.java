@@ -10,7 +10,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 @EnableFeignClients
 @EnableDiscoveryClient
 @SpringBootApplication
-@MapperScan("com.msb.mall.ware.dao")
+@MapperScan("com.wzy.mall.ware.dao")
 public class MallWareApplication {
 
     public static void main(String[] args) {

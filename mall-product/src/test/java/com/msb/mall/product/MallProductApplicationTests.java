@@ -1,4 +1,4 @@
-package com.msb.mall.product;
+package com.wzy.mall.product;
 
 
 import com.wzy.mall.product.service.AttrGroupService;

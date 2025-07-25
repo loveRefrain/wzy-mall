@@ -1,4 +1,4 @@
-package com.msb.mall.order;
+package com.wzy.mall.order;
 
 import org.apache.rocketmq.client.consumer.DefaultMQPushConsumer;
 import org.apache.rocketmq.client.consumer.listener.ConsumeConcurrentlyContext;

@@ -15,7 +15,7 @@ import java.util.Map;
 /*@ResponseBody
 @ControllerAdvice*/
 @Slf4j
-@RestControllerAdvice(basePackages = "com.msb.mall.product.controller")
+@RestControllerAdvice(basePackages = "com.wzy.mall.product.controller")
 public class ExceptionControllerAdvice {
     /**
      * 处理验证异常的方法

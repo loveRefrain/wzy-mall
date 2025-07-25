@@ -1,4 +1,4 @@
-package com.msb.mall.third;
+package com.wzy.mall.third;
 
 import com.aliyun.oss.OSSClient;
 import com.wzy.mall.third.utils.HttpUtils;

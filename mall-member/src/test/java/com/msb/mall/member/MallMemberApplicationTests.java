@@ -1,4 +1,4 @@
-package com.msb.mall.member;
+package com.wzy.mall.member;
 
 import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.commons.codec.digest.Md5Crypt;

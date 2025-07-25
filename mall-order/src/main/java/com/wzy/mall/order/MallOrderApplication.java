@@ -12,10 +12,10 @@ import org.springframework.session.data.redis.config.annotation.web.http.EnableR
  */
 
 @EnableRedisHttpSession
-@EnableFeignClients(basePackages = "com.msb.mall.order.fegin")
+@EnableFeignClients(basePackages = "com.wzy.mall.order.fegin")
 @EnableDiscoveryClient
 @SpringBootApplication()
-@MapperScan("com.msb.mall.order.dao")
+@MapperScan("com.wzy.mall.order.dao")
 public class MallOrderApplication {
 
     public static void main(String[] args) {

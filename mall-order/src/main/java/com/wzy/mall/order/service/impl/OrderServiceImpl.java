@@ -15,7 +15,7 @@ import com.wzy.mall.order.fegin.WareFeignService;
 import com.wzy.mall.order.interceptor.AuthInterceptor;
 import com.wzy.mall.order.service.OrderItemService;
 import com.wzy.mall.order.utils.OrderMsgProducer;
-import com.msb.mall.order.vo.*;
+import com.wzy.mall.order.vo.*;
 import com.wzy.mall.order.vo.*;
 import org.springframework.aop.framework.AopContext;
 import org.springframework.beans.factory.annotation.Autowired;

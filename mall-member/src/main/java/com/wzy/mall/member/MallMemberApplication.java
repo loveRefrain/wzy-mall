@@ -7,7 +7,7 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
 @EnableDiscoveryClient
 @SpringBootApplication
-@MapperScan("com.msb.mall.member.dao")
+@MapperScan("com.wzy.mall.member.dao")
 public class MallMemberApplication {
 
     public static void main(String[] args) {

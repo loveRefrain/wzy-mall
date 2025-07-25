@@ -1,4 +1,4 @@
-package com.msb.mall.product;
+package com.wzy.mall.product;
 
 import org.junit.jupiter.api.Test;
 

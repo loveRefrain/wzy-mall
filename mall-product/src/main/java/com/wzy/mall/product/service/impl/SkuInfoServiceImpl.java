@@ -5,7 +5,7 @@ import com.msb.common.utils.R;
 import com.wzy.mall.product.entity.SkuImagesEntity;
 import com.wzy.mall.product.entity.SpuInfoDescEntity;
 import com.wzy.mall.product.fegin.SeckillFeignService;
-import com.msb.mall.product.service.*;
+import com.wzy.mall.product.service.*;
 import com.wzy.mall.product.service.*;
 import com.wzy.mall.product.vo.SeckillVO;
 import com.wzy.mall.product.vo.SkuItemSaleAttrVo;

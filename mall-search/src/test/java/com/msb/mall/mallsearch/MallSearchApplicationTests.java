@@ -1,4 +1,4 @@
-package com.msb.mall.mallsearch;
+package com.wzy.mall.mallsearch;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
