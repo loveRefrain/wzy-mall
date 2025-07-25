@@ -1,11 +1,11 @@
 package com.msb.mall.product;
 
 
-import com.msb.mall.product.service.AttrGroupService;
-import com.msb.mall.product.service.CategoryService;
-import com.msb.mall.product.service.SkuSaleAttrValueService;
-import com.msb.mall.product.vo.SkuItemSaleAttrVo;
-import com.msb.mall.product.vo.SpuItemGroupAttrVo;
+import com.wzy.mall.product.service.AttrGroupService;
+import com.wzy.mall.product.service.CategoryService;
+import com.wzy.mall.product.service.SkuSaleAttrValueService;
+import com.wzy.mall.product.vo.SkuItemSaleAttrVo;
+import com.wzy.mall.product.vo.SpuItemGroupAttrVo;
 import org.junit.jupiter.api.Test;
 import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,9 +13,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.InputStream;
 import java.util.List;
 import java.util.UUID;
 

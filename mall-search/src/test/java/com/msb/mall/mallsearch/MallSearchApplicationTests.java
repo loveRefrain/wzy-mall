@@ -3,7 +3,7 @@ package com.msb.mall.mallsearch;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.util.JSONPObject;
-import com.msb.mall.mallsearch.config.MallElasticSearchConfiguration;
+import com.wzy.mall.mallsearch.config.MallElasticSearchConfiguration;
 import lombok.Data;
 import lombok.ToString;
 import org.apache.lucene.search.TotalHits;

@@ -52,7 +52,7 @@
 
 	<dependencies>
 		<dependency>
-			<groupId>com.msb.mall</groupId>
+			<groupId>com.wzy.mall</groupId>
 			<artifactId>mall-commons</artifactId>
 			<version>0.0.1-SNAPSHOT</version>
 		</dependency>

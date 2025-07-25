@@ -1,8 +1,8 @@
 package com.msb.mall.third;
 
 import com.aliyun.oss.OSSClient;
-import com.msb.mall.third.utils.HttpUtils;
-import com.msb.mall.third.utils.SmsComponent;
+import com.wzy.mall.third.utils.HttpUtils;
+import com.wzy.mall.third.utils.SmsComponent;
 import org.apache.http.HttpResponse;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
