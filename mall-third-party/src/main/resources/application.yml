@@ -19,8 +19,8 @@ spring:
       name: mall-third
     sentinel:
       transport:
-        client-ip: localhost
-        dashboard: localhost:8080
+        ashboard: sentinel-server.sangomall-dev.svc.cluster.local.:8858
+        client-ip: sentinel-server.sangomall-dev.svc.cluster.local.
         port: 8719
 server:
   port: 8100
