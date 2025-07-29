@@ -480,7 +480,7 @@ spec:
 ## 📞 联系方式
 
 - 项目链接: [https://github.com/your-username/wzy-mall](https://github.com/your-username/wzy-mall)
-- 邮箱: your-email@example.com
+- 邮箱: 1518483751@qq.com
 
 ---
 
