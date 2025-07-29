@@ -1,7 +1,6 @@
 # msb-mall
 
 #### Description
-马士兵分布式三高商城系统
 
 #### Software Architecture
 Software architecture description

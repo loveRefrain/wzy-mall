@@ -7,7 +7,6 @@
     <artifactId>mall-mall</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>mall-mall</name>
-    <description>马士兵三高项目-聚合工程</description>
     <packaging>pom</packaging>
 
     <properties>
