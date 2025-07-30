@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mall-third-party
-  namespace: sangomall
+  namespace: sangomall-dev
   labels:
     app: mall-third-party
 spec:
@@ -16,6 +16,8 @@ spec:
       labels:
         app: mall-third-party
     spec:
+      imagePullSecrets:
+        - name: aliyun-registry-secret
       containers:
         - name: mall-third-party
           image: $REGISTRY/$DOCKERHUB_NAMESPACE/$PROJECT_NAME:latest
@@ -37,7 +39,7 @@ kind: Service
 apiVersion: v1
 metadata:
   name: mall-third-party
-  namespace: sangomall
+  namespace: sangomall-dev
   labels:
     app: mall-third-party
 spec:

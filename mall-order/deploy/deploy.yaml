@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mall-order
-  namespace: sangomall
+  namespace: sangomall-dev
   labels:
     app: mall-order
 spec:
@@ -16,6 +16,8 @@ spec:
       labels:
         app: mall-order
     spec:
+      imagePullSecrets:
+        - name: aliyun-registry-secret
       containers:
         - name: mall-order
           image: $REGISTRY/$DOCKERHUB_NAMESPACE/$PROJECT_NAME:latest
@@ -37,7 +39,7 @@ kind: Service
 apiVersion: v1
 metadata:
   name: mall-order
-  namespace: sangomall
+  namespace: sangomall-dev
   labels:
     app: mall-order
 spec:

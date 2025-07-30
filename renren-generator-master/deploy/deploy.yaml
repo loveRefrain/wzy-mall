@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: renren-generator
-  namespace: sangomall
+  namespace: sangomall-dev
   labels:
     app: renren-generator
 spec:
@@ -16,6 +16,8 @@ spec:
       labels:
         app: renren-generator
     spec:
+      imagePullSecrets:
+        - name: aliyun-registry-secret
       containers:
         - name: renren-generator
           image: $REGISTRY/$DOCKERHUB_NAMESPACE/$PROJECT_NAME:latest
@@ -38,7 +40,7 @@ kind: Service
 apiVersion: v1
 metadata:
   name: renren-generator
-  namespace: sangomall
+  namespace: sangomall-dev
   labels:
     app: renren-generator
 spec:

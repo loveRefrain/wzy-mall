@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: renren-fast
-  namespace: sangomall
+  namespace: sangomall-dev
   labels:
     app: renren-fast
 spec:
@@ -16,6 +16,8 @@ spec:
       labels:
         app: renren-fast
     spec:
+      imagePullSecrets:
+        - name: aliyun-registry-secret
       containers:
         - name: renren-fast
           image: $REGISTRY/$DOCKERHUB_NAMESPACE/$PROJECT_NAME:latest
@@ -36,7 +38,7 @@ kind: Service
 apiVersion: v1
 metadata:
   name: renren-fast
-  namespace: sangomall
+  namespace: sangomall-dev
   labels:
     app: renren-fast
 spec:
