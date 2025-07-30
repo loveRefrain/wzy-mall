@@ -142,7 +142,7 @@ pipeline {
         input(message: '''@ws-admin
 是否确认部署到k8s？''', submitter: 'ws-admin')
         container('maven') {
-          withCredentials([kubeconfigContent(credentialsId : 'sangomall-kubeconfig' ,variable : 'KUBECONFIG_CONTENT' ,)]) {
+          withCredentials([kubeconfigContent(credentialsId : 'kubeconfig' ,variable : 'KUBECONFIG_CONTENT' ,)]) {
             sh '''mkdir ~/.kube
               echo "$KUBECONFIG_CONTENT" > ~/.kube/config
               envsubst < "$PROJECT_NAME"/deploy/deploy.yaml | kubectl apply -f -'''
