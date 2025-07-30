@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mall-gateway
-  namespace: sangomall
+  namespace: sangomall-dev
   labels:
     app: mall-gateway
 spec:
@@ -36,7 +36,7 @@ kind: Service
 apiVersion: v1
 metadata:
   name: mall-gateway
-  namespace: sangomall
+  namespace: sangomall-dev
   labels:
     app: mall-gateway
 spec:
