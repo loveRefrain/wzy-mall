@@ -8,6 +8,7 @@
 - **Jenkins + Kubernetes 集成**：从代码提交到生产部署全自动化
 - **多环境管理**：支持开发、测试、生产环境一键部署
 - **镜像版本管理**：自动打标签，支持回滚
+![输入图片说明](imagesimage.png)
 
 ```mermaid
 graph LR
