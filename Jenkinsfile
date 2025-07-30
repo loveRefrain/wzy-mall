@@ -46,7 +46,7 @@ pipeline {
               sonar.projectVersion=1.0
 
               # SonarQube服务器配置
-              sonar.host.url=http://192.168.31.201:30243
+              sonar.host.url=http://192.168.31.201:32248
               sonar.login=$SONAR_TOKEN
 
               # Java配置
