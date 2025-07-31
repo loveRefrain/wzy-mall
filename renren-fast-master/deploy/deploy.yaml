@@ -2,24 +2,24 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: renren-fast
+  name: renren-fast-master
   namespace: sangomall-dev
   labels:
-    app: renren-fast
+    app: renren-fast-master
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: renren-fast
+      app: renren-fast-master
   template:
     metadata:
       labels:
-        app: renren-fast
+        app: renren-fast-master
     spec:
       imagePullSecrets:
         - name: aliyun-registry-secret
       containers:
-        - name: renren-fast
+        - name: renren-fast-master
           image: $REGISTRY/$DOCKERHUB_NAMESPACE/$PROJECT_NAME:latest
           imagePullPolicy: Always
           ports:
@@ -37,10 +37,10 @@ spec:
 kind: Service
 apiVersion: v1
 metadata:
-  name: renren-fast
+  name: renren-fast-master
   namespace: sangomall-dev
   labels:
-    app: renren-fast
+    app: renren-fast-master
 spec:
   ports:
     - name: http
@@ -48,4 +48,4 @@ spec:
       port: 8093
       targetPort: 8093
   selector:
-    app: renren-fast
+    app: renren-fast-master

@@ -2,24 +2,24 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: renren-generator
+  name: renren-generator-master
   namespace: sangomall-dev
   labels:
-    app: renren-generator
+    app: renren-generator-master
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: renren-generator
+      app: renren-generator-master
   template:
     metadata:
       labels:
-        app: renren-generator
+        app: renren-generator-master
     spec:
       imagePullSecrets:
         - name: aliyun-registry-secret
       containers:
-        - name: renren-generator
+        - name: renren-generator-master
           image: $REGISTRY/$DOCKERHUB_NAMESPACE/$PROJECT_NAME:latest
           imagePullPolicy: Always
           ports:
@@ -39,10 +39,10 @@ spec:
 kind: Service
 apiVersion: v1
 metadata:
-  name: renren-generator
+  name: renren-generator-master
   namespace: sangomall-dev
   labels:
-    app: renren-generator
+    app: renren-generator-master
 spec:
   ports:
     - name: http
@@ -50,4 +50,4 @@ spec:
       port: 80
       targetPort: 80
   selector:
-    app: renren-generator
+    app: renren-generator-master
