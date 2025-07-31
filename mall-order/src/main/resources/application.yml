@@ -24,7 +24,7 @@ spring:
     redis:
       namespace: spring:session
   redis:
-    host: redis.sangomall-dev.svc.cluster.local.
+    host: redis-server.sangomall-dev.svc.cluster.local.
     port: 6379
 
 mybatis-plus:
