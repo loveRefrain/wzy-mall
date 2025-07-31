@@ -145,7 +145,10 @@ pipeline {
           withCredentials([kubeconfigContent(credentialsId : 'kubeconfig' ,variable : 'KUBECONFIG_CONTENT' ,)]) {
             sh '''mkdir ~/.kube
               echo "$KUBECONFIG_CONTENT" > ~/.kube/config
-              envsubst < "$PROJECT_NAME"/deploy/deploy.yaml | kubectl apply -f -'''
+              # 应用 YAML 配置
+              envsubst < "$PROJECT_NAME"/deploy/deploy.yaml | kubectl apply -f -
+              # 强制重启 Deployment 以使用最新镜像
+              kubectl rollout restart deployment/$PROJECT_NAME -n sangomall-dev'''
           }
 
         }
