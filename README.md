@@ -452,12 +452,19 @@ spec:
 - **Jaeger UI**: http://localhost:16686
 - **Prometheus**: http://localhost:9090
 
+模版：1860
+![pro-linux-01.png](images%2Fpro-linux-01.png)
+![pro-linux-02.png](images%2Fpro-linux-02.png)
+
 ## 📈 监控仪表板示例
 ** redis **
+模版：763
 ![redis-grafana-01.png](images%2Fredis-grafana-01.png)
 
-
-
+** mall-order **
+模版：4701、12856
+![mall-order-01.png](images%2Fmall-order-01.png)
+![mall-order-02.png](images%2Fmall-order-02.png)
 
 ## 📄 许可证
 
