@@ -280,17 +280,12 @@ wzy-mall/
 │   ├── mysql-cluster.yaml      # MySQL集群部署
 │   ├── nginx-static.yaml       # Nginx静态资源配置
 │   └── apisix-gateway.yaml     # APISIX网关配置
-├── charts/                     # Helm Charts
-├── policies/                   # 安全策略
-├── screenshots/                # 监控截图
-│   ├── grafana_jvm.png        # JVM监控面板
-│   ├── kibana_trace.png       # 日志追踪
-│   └── skywalking-topo.png    # 链路拓扑
 ├── docs/                       # 文档
 │   ├── log-troubleshooting.md # 日志排查案例
 │   └── static-separation.md   # 动静分离配置说明
 └── benchmark/                  # 性能测试
-    └── apisix-vs-nginx.md     # 网关性能对比
+│     └── apisix-vs-nginx.md     # 网关性能对比              # 性能测试
+└── k8s         # k8s yaml文件
 ```
 
 ## 🔧 动静分离配置示例
