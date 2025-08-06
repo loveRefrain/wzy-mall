@@ -1,5 +1,5 @@
 # 云原生微服务电商平台（Java转型云原生实战）
-
+![img.png](images%2Fimg.png)
 > 基于Kubernetes的云原生架构改造项目，整合APISIX网关、Nginx动静分离、OpenELB负载均衡、Jenkins CI/CD、全链路监控体系，实现高可用、可观测、弹性伸缩的分布式电商系统。
 ![kubesphere-01.png](images%2Fkubesphere-01.png)
 ## 🌟 项目亮点
