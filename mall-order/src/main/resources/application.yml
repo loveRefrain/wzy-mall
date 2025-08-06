@@ -50,9 +50,19 @@ rocketmq:
     group: order-producer
   consumer:
     group: order-consumer
+
+
 management:
   endpoints:
     web:
       exposure:
         include: '*'
+  endpoint:
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
 
