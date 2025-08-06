@@ -126,12 +126,12 @@ public class LoginController {
             MemberVO memberVO = JSON.parseObject(entityJson, MemberVO.class);
             session.setAttribute(AuthConstant.AUTH_SESSION_REDIS,memberVO);
             // 表示登录成功
-            return "redirect:http://mall.msb.com/home";
+            return "redirect:http://mall.wzy.com/home";
         }
 
         session.setAttribute("errors",r.get("msg"));
 
         // 表示登录失败,重新跳转到登录页面
-        return "redirect:http://auth.msb.com/login.html";
+        return "redirect:http://auth.wzy.com/login.html";
     }
 }

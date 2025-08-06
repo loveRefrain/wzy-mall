@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    kubesphere.io/creator: ws-admin
+  creationTimestamp: "2025-07-29T14:04:55Z"
+  generation: 1
+  labels:
+    app: skywalking-ui
+    version: v1
+  name: skywalking-ui-v1
+  namespace: sangomall-dev
+  resourceVersion: "568560"
+  uid: b967a2b2-9d63-48e9-a0ff-1634d9283f9a
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: skywalking-ui
+      version: v1
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        kubesphere.io/creator: ws-admin
+        kubesphere.io/imagepullsecrets: '{}'
+      creationTimestamp: null
+      labels:
+        app: skywalking-ui
+        version: v1
+    spec:
+      containers:
+      - env:
+        - name: SW_OAP_ADDRESS
+          value: http://skywalking-oap-server.sangomall-dev.svc.cluster.local.:12800
+        image: apache/skywalking-ui:9.2.0
+        imagePullPolicy: IfNotPresent
+        name: container-wx6n7h
+        ports:
+        - containerPort: 8080
+          name: tcp-8080
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1000Mi
+          requests:
+            cpu: 200m
+            memory: 200Mi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: default
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2025-07-29T14:04:55Z"
+    lastUpdateTime: "2025-07-29T14:06:30Z"
+    message: ReplicaSet "skywalking-ui-v1-765b79564d" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2025-08-05T14:12:36Z"
+    lastUpdateTime: "2025-08-05T14:12:36Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  observedGeneration: 1
+  readyReplicas: 1
+  replicas: 1
+  updatedReplicas: 1

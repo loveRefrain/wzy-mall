@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    kubernetes.io/ingress.class: apisix
+    kubesphere.io/creator: ws-admin
+  creationTimestamp: "2025-07-29T14:16:37Z"
+  generation: 1
+  name: rocketmq-dashboard
+  namespace: sangomall-dev
+  resourceVersion: "204383"
+  uid: 13ca8f5c-00c3-4eef-9aee-6627ccc754a6
+spec:
+  rules:
+  - host: rocketmq-dashboard.wzy.com
+    http:
+      paths:
+      - backend:
+          service:
+            name: rocketmq-dashboard
+            port:
+              number: 8080
+        path: /*
+        pathType: ImplementationSpecific
+status:
+  loadBalancer: {}

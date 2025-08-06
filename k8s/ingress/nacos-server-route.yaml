@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    kubernetes.io/ingress.class: apisix
+    kubesphere.io/creator: ws-admin
+  creationTimestamp: "2025-07-29T13:53:32Z"
+  generation: 1
+  name: nacos-server-route
+  namespace: sangomall-dev
+  resourceVersion: "198463"
+  uid: 845f6cf3-da0d-458e-9457-71cacd775cb8
+spec:
+  rules:
+  - host: nacos-server.wzy.com
+    http:
+      paths:
+      - backend:
+          service:
+            name: nacos-server
+            port:
+              number: 8848
+        path: /*
+        pathType: ImplementationSpecific
+status:
+  loadBalancer: {}

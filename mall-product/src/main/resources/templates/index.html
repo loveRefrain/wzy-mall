@@ -95,16 +95,16 @@
   					</b>
         <ul>
           <li th:if="${session.loginUser != null}">
-            <a href="http://auth.msb.com/login.html" >
+            <a href="http://auth.wzy.com/login.html" >
               [[${session.loginUser !=null?session.loginUser.nickname:'你好，请登录:'}]]
             </a>
           </li>
           <li>
-            <a href="http://auth.msb.com/reg.html" class="li_2">免费注册</a>
+            <a href="http://auth.wzy.com/reg.html" class="li_2">免费注册</a>
           </li>
           <span>|</span>
           <li>
-            <a href="http://order.msb.com/list.html">我的订单</a>
+            <a href="http://order.wzy.com/list.html">我的订单</a>
           </li>
 
 
@@ -122,7 +122,7 @@
       <div class="header_ico">
         <div class="header_gw">
           <img src="/static/index/img/img_15.png" />
-          <span><a href="http://cart.msb.com/cart_list">我的购物车</a></span>
+          <span><a href="http://cart.wzy.com/cart_list">我的购物车</a></span>
           <span>0</span>
         </div>
         <div class="header_ko">
@@ -592,14 +592,14 @@
 <script type="text/javascript">
   function search() {
       var keyword=$("#searchText").val()
-      window.location.href="http://search.msb.com/list.html?keyword="+keyword;
+      window.location.href="http://search.wzy.com/list.html?keyword="+keyword;
   }
-// http://item.msb.com/9.html
+// http://item.wzy.com/9.html
   function goItem(skuId){
-    location.href="http://item.msb.com/"+skuId+".html"
+    location.href="http://item.wzy.com/"+skuId+".html"
   }
 
-  $.get("http://seckill.msb.com/seckill/currentSeckillSessionSkus",function(resp){
+  $.get("http://seckill.wzy.com/seckill/currentSeckillSessionSkus",function(resp){
      if(resp.data.length > 0){
         // 说明有秒杀的数据
         console.log($.parseJSON(resp.data))

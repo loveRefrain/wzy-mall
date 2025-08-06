@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    kubernetes.io/ingress.class: apisix
+    kubesphere.io/creator: ws-admin
+  creationTimestamp: "2025-07-29T14:05:51Z"
+  generation: 1
+  name: skywalking-ui-route
+  namespace: sangomall-dev
+  resourceVersion: "201526"
+  uid: 01a03046-4313-498b-93b5-650c3cb17053
+spec:
+  rules:
+  - host: skywalking-ui.wzy.com
+    http:
+      paths:
+      - backend:
+          service:
+            name: skywalking-ui
+            port:
+              number: 8080
+        path: /*
+        pathType: ImplementationSpecific
+status:
+  loadBalancer: {}

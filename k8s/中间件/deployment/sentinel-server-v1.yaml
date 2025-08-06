@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    kubesphere.io/creator: ws-admin
+  creationTimestamp: "2025-07-29T13:59:40Z"
+  generation: 1
+  labels:
+    app: sentinel-server
+    version: v1
+  name: sentinel-server-v1
+  namespace: sangomall-dev
+  resourceVersion: "568367"
+  uid: f91648d1-31fb-4ad3-849c-3ce3f073707c
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: sentinel-server
+      version: v1
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        kubesphere.io/creator: ws-admin
+        kubesphere.io/imagepullsecrets: '{}'
+      creationTimestamp: null
+      labels:
+        app: sentinel-server
+        version: v1
+    spec:
+      containers:
+      - image: bladex/sentinel-dashboard:latest
+        imagePullPolicy: IfNotPresent
+        name: container-xi70ah
+        ports:
+        - containerPort: 8719
+          name: tcp-8719
+          protocol: TCP
+        - containerPort: 8858
+          name: tcp-8858
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1000Mi
+          requests:
+            cpu: 200m
+            memory: 200Mi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: default
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2025-07-29T13:59:40Z"
+    lastUpdateTime: "2025-07-29T14:00:18Z"
+    message: ReplicaSet "sentinel-server-v1-6d67d7bb55" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2025-08-05T14:12:32Z"
+    lastUpdateTime: "2025-08-05T14:12:32Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  observedGeneration: 1
+  readyReplicas: 1
+  replicas: 1
+  updatedReplicas: 1

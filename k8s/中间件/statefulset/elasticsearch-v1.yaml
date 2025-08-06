@@ -1,0 +1,97 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  annotations:
+    kubesphere.io/creator: ws-admin
+  creationTimestamp: "2025-07-29T13:46:02Z"
+  generation: 1
+  labels:
+    app: elasticsearch
+    version: v1
+  name: elasticsearch-v1
+  namespace: sangomall-dev
+  resourceVersion: "669800"
+  uid: 7db04b2b-80a5-4762-891f-4c949920cffe
+spec:
+  podManagementPolicy: OrderedReady
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: elasticsearch
+      version: v1
+  serviceName: elasticsearch
+  template:
+    metadata:
+      annotations:
+        kubesphere.io/creator: ws-admin
+        kubesphere.io/imagepullsecrets: '{}'
+        logging.kubesphere.io/logsidecar-config: '{}'
+      creationTimestamp: null
+      labels:
+        app: elasticsearch
+        version: v1
+    spec:
+      containers:
+      - env:
+        - name: ES_JAVA_OPTS
+          valueFrom:
+            configMapKeyRef:
+              key: ES_JAVA_OPTS
+              name: elasticsearch-conf
+        - name: discovery.type
+          valueFrom:
+            configMapKeyRef:
+              key: discovery.type
+              name: elasticsearch-conf
+        - name: http.host
+          valueFrom:
+            configMapKeyRef:
+              key: http.host
+              name: elasticsearch-conf
+        image: elasticsearch:7.17.7
+        imagePullPolicy: IfNotPresent
+        name: container-bcro01
+        ports:
+        - containerPort: 9200
+          name: tcp-9200
+          protocol: TCP
+        - containerPort: 9300
+          name: tcp-9300
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1000Mi
+          requests:
+            cpu: 200m
+            memory: 200Mi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /usr/share/elasticsearch/data
+          name: volume-453zkd
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: default
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: volume-453zkd
+        persistentVolumeClaim:
+          claimName: elasticsearch-pvc
+  updateStrategy:
+    rollingUpdate:
+      partition: 0
+    type: RollingUpdate
+status:
+  collisionCount: 0
+  currentReplicas: 1
+  currentRevision: elasticsearch-v1-68f484fc8b
+  observedGeneration: 1
+  readyReplicas: 1
+  replicas: 1
+  updateRevision: elasticsearch-v1-68f484fc8b
+  updatedReplicas: 1

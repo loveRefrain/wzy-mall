@@ -62,7 +62,7 @@ public class OrderWebController {
             //redirectAttributes.addAttribute("msg",msg);
             redirectAttributes.addFlashAttribute("msg",msg);
             // 表示下单操作失败
-            return "redirect:http://order.msb.com/toTrade";
+            return "redirect:http://order.wzy.com/toTrade";
         }
     }
 

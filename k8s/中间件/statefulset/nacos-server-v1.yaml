@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  annotations:
+    kubesphere.io/creator: ws-admin
+  creationTimestamp: "2025-07-29T13:51:42Z"
+  generation: 1
+  labels:
+    app: nacos-server
+    version: v1
+  name: nacos-server-v1
+  namespace: sangomall-dev
+  resourceVersion: "669970"
+  uid: 8810fc28-ccbb-4190-851b-d7c8673a127e
+spec:
+  podManagementPolicy: OrderedReady
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: nacos-server
+      version: v1
+  serviceName: nacos-server
+  template:
+    metadata:
+      annotations:
+        kubesphere.io/creator: ws-admin
+        kubesphere.io/imagepullsecrets: '{}'
+        logging.kubesphere.io/logsidecar-config: '{}'
+      creationTimestamp: null
+      labels:
+        app: nacos-server
+        version: v1
+    spec:
+      containers:
+      - env:
+        - name: MODE
+          value: standalone
+        image: nacos/nacos-server:1.4.2
+        imagePullPolicy: IfNotPresent
+        name: container-5uc1qg
+        ports:
+        - containerPort: 8848
+          name: tcp-8848
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1000Mi
+          requests:
+            cpu: 200m
+            memory: 200Mi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /home/nacos/data
+          name: volume-i0j0wb
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: default
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: volume-i0j0wb
+        persistentVolumeClaim:
+          claimName: nacos-server-pvc
+  updateStrategy:
+    rollingUpdate:
+      partition: 0
+    type: RollingUpdate
+status:
+  collisionCount: 0
+  currentReplicas: 1
+  currentRevision: nacos-server-v1-dccd67c6
+  observedGeneration: 1
+  readyReplicas: 1
+  replicas: 1
+  updateRevision: nacos-server-v1-dccd67c6
+  updatedReplicas: 1

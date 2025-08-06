@@ -13,7 +13,7 @@ public class MySessionConfig {
     @Bean
     public CookieSerializer cookieSerializer(){
         DefaultCookieSerializer cookieSerializer = new DefaultCookieSerializer();
-        cookieSerializer.setDomainName("msb.com");
+        cookieSerializer.setDomainName("wzy.com");
         cookieSerializer.setCookieName("msbsession");
         return cookieSerializer;
     }

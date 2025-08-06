@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    kubesphere.io/creator: ws-admin
+  creationTimestamp: "2025-07-29T13:48:25Z"
+  generation: 1
+  labels:
+    app: kibana
+    version: v1
+  name: kibana-v1
+  namespace: sangomall-dev
+  resourceVersion: "670396"
+  uid: c7c006b3-e36b-484b-bfbf-301f41f79d3e
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: kibana
+      version: v1
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        kubesphere.io/creator: ws-admin
+        kubesphere.io/imagepullsecrets: '{}'
+      creationTimestamp: null
+      labels:
+        app: kibana
+        version: v1
+    spec:
+      containers:
+      - env:
+        - name: ELASTICSEARCH_HOSTS
+          value: http://elasticsearch.sangomall-dev.svc.cluster.local.:9200
+        image: kibana:7.17.7
+        imagePullPolicy: IfNotPresent
+        name: container-pkozqs
+        ports:
+        - containerPort: 5601
+          name: tcp-5601
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1000Mi
+          requests:
+            cpu: 200m
+            memory: 200Mi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: default
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2025-07-29T13:48:25Z"
+    lastUpdateTime: "2025-07-29T13:48:26Z"
+    message: ReplicaSet "kibana-v1-585cd75895" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2025-08-06T08:17:30Z"
+    lastUpdateTime: "2025-08-06T08:17:30Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  observedGeneration: 1
+  readyReplicas: 1
+  replicas: 1
+  updatedReplicas: 1

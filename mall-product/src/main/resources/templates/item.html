@@ -57,10 +57,10 @@
                 </li>
             </ul>
             <ul class="header_ul_right">
-                <li style="border: 0;"><a href="http://auth.msb.com/login.html" class="aa">
+                <li style="border: 0;"><a href="http://auth.wzy.com/login.html" class="aa">
                     [[${session.loginUser !=null?session.loginUser.nickname:'你好，请登录:'}]]
                 </a></li>
-                <li><a href="http://auth.msb.com/reg.html" style="color: red;">免费注册</a> |</li>
+                <li><a href="http://auth.wzy.com/reg.html" style="color: red;">免费注册</a> |</li>
                 <li><a href="/static/item/javascript:;" class="aa">我的订单</a> |</li>
                 <li class="jingdong"><a href="/static/item/javascript:;">我的京东</a><span class="glyphicon glyphicon-menu-down">|</span>
                     <ol class="jingdong_ol">
@@ -1268,7 +1268,7 @@
     $("#addCart").click(function(){
         var num = $("#numInput").val();
         var skuId = $(this).attr("skuId");
-        location.href="http://cart.msb.com/addCart?skuId="+skuId+"&num="+num;
+        location.href="http://cart.wzy.com/addCart?skuId="+skuId+"&num="+num;
     });
 
     $("#seckillId").click(function(){
@@ -1280,7 +1280,7 @@
             var code = $(this).attr("code");
             // 3. 获取秒杀的商品数量
             var num = $("#numInput").val();
-            location.href="http://seckill.msb.com/seckill/kill?killId="+killId + "&code="+code+"&num="+num;
+            location.href="http://seckill.wzy.com/seckill/kill?killId="+killId + "&code="+code+"&num="+num;
         }else{
             alert("请先登录才能参加秒杀活动!!!");
         }

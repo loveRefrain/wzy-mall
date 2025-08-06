@@ -47,31 +47,31 @@ spring:
         - id: msbmall_host_route1
           uri: lb://mall-product
           predicates:
-            - Host=mall.msb.com
+            - Host=mall.wzy.com
         - id: msbmall_host_route2
           uri: lb://mall-product
           predicates:
-            - Host=item.msb.com
+            - Host=item.wzy.com
         - id: msbmall_seckill_route2
           uri: lb://mall-seckill
           predicates:
-            - Host=seckill.msb.com
+            - Host=seckill.wzy.com
         - id: msbmall_host_route3
           uri: lb://mall-search
           predicates:
-            - Host=search.msb.com
+            - Host=search.wzy.com
         - id: msbmall_host_route4
           uri: lb://mall-auth
           predicates:
-            - Host=auth.msb.com
+            - Host=auth.wzy.com
         - id: msbmall_host_route5
           uri: lb://mall-cart
           predicates:
-            - Host=cart.msb.com
+            - Host=cart.wzy.com
         - id: msbmall_host_route6
           uri: lb://mall-order
           predicates:
-            - Host=order.msb.com
+            - Host=order.wzy.com
     sentinel:
       transport:
         dashboard: sentinel-server.sangomall-dev.svc.cluster.local.:8080

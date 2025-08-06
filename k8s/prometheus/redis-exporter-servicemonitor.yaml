@@ -1,0 +1,18 @@
+
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: redis-exporter
+  namespace: sangomall-dev
+  labels:
+    release: k8s
+spec:
+  selector:
+    matchLabels:
+      app: redis-exporter
+  namespaceSelector:
+    matchNames:
+      - sangomall-dev
+  endpoints:
+    - port: metrics
+      interval: 15s

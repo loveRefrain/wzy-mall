@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    kubernetes.io/ingress.class: apisix
+    kubesphere.io/creator: ws-admin
+  creationTimestamp: "2025-07-29T13:57:54Z"
+  generation: 1
+  name: zipkin-server-route
+  namespace: sangomall-dev
+  resourceVersion: "199488"
+  uid: 6453b56f-563d-4c8e-85b3-bfc9a6f6bc53
+spec:
+  rules:
+  - host: zipkin-server.wzy.com
+    http:
+      paths:
+      - backend:
+          service:
+            name: zipkin-server
+            port:
+              number: 9411
+        path: /*
+        pathType: ImplementationSpecific
+status:
+  loadBalancer: {}

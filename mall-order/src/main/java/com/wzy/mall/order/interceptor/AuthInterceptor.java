@@ -32,7 +32,7 @@ public class AuthInterceptor implements HandlerInterceptor {
         }
         // 如果 attribute == null 说明没有登录，那么我们就需要重定向到登录页面
         session.setAttribute(AuthConstant.AUTH_SESSION_MSG,"请先登录");
-        response.sendRedirect("http://auth.msb.com/login.html");
+        response.sendRedirect("http://auth.wzy.com/login.html");
         return false;
     }
 }

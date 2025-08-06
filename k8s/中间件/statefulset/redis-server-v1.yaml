@@ -1,0 +1,92 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  annotations:
+    kubesphere.io/creator: ws-admin
+  creationTimestamp: "2025-07-29T13:40:25Z"
+  generation: 1
+  labels:
+    app: redis-server
+    version: v1
+  name: redis-server-v1
+  namespace: sangomall-dev
+  resourceVersion: "670261"
+  uid: 6056bd52-afe7-4ec7-a08a-bfd6a9d7673d
+spec:
+  podManagementPolicy: OrderedReady
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: redis-server
+      version: v1
+  serviceName: redis-server
+  template:
+    metadata:
+      annotations:
+        kubesphere.io/creator: ws-admin
+        kubesphere.io/imagepullsecrets: '{}'
+        logging.kubesphere.io/logsidecar-config: '{}'
+      creationTimestamp: null
+      labels:
+        app: redis-server
+        version: v1
+    spec:
+      containers:
+      - args:
+        - /etc/redis/redis.conf
+        command:
+        - redis-server
+        image: redis:5.0.7
+        imagePullPolicy: IfNotPresent
+        name: container-uqqqsy
+        ports:
+        - containerPort: 6379
+          name: tcp-6379
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1000Mi
+          requests:
+            cpu: 200m
+            memory: 200Mi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /data
+          name: volume-bklas1
+        - mountPath: /etc/redis
+          name: volume-uqa5yr
+          readOnly: true
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: default
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: volume-bklas1
+        persistentVolumeClaim:
+          claimName: redis-pvc
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: redis-conf
+            path: redis.conf
+          name: redis-conf
+        name: volume-uqa5yr
+  updateStrategy:
+    rollingUpdate:
+      partition: 0
+    type: RollingUpdate
+status:
+  collisionCount: 0
+  currentReplicas: 1
+  currentRevision: redis-server-v1-6f98d675f8
+  observedGeneration: 1
+  readyReplicas: 1
+  replicas: 1
+  updateRevision: redis-server-v1-6f98d675f8
+  updatedReplicas: 1

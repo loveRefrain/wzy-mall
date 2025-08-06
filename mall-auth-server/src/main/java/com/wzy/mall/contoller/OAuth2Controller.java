@@ -35,7 +35,7 @@ public class OAuth2Controller {
         body.put("client_id","4134519082");
         body.put("client_secret","d5b358e14d327bcfead40da4202ca71d");
         body.put("grant_type","authorization_code");
-        body.put("redirect_uri","http://auth.msb.com/oauth2/weibo/success");
+        body.put("redirect_uri","http://auth.wzy.com/oauth2/weibo/success");
         body.put("code",code);
         // 根据Code获取对应的Token信息
         HttpResponse post = HttpUtils.doPost("https://api.weibo.com"
@@ -48,7 +48,7 @@ public class OAuth2Controller {
         int statusCode = post.getStatusLine().getStatusCode();
         if(statusCode != 200){
             // 说明获取Token失败,就调回到登录页面
-            return "redirect:http://auth.msb.com/login.html";
+            return "redirect:http://auth.wzy.com/login.html";
         }
         // 说明获取Token信息成功
         String json = EntityUtils.toString(post.getEntity());
@@ -56,12 +56,12 @@ public class OAuth2Controller {
         R r = memberFeginService.socialLogin(socialUser);
         if(r.getCode() != 0){
             // 登录错误
-            return "redirect:http://auth.msb.com/login.html";
+            return "redirect:http://auth.wzy.com/login.html";
         }
         String entityJson = (String) r.get("entity");
         MemberVO memberVO = JSON.parseObject(entityJson, MemberVO.class);
         session.setAttribute(AuthConstant.AUTH_SESSION_REDIS,memberVO);
         // 注册成功就需要调整到商城的首页
-        return "redirect:http://mall.msb.com/home";
+        return "redirect:http://mall.wzy.com/home";
     }
 }

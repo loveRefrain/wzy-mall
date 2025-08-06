@@ -1,0 +1,20 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: mall-order
+  namespace: sangomall-dev
+  labels:
+    release: k8s
+spec:
+  selector:
+    matchLabels:
+      app: mall-order
+  namespaceSelector:
+    matchNames:
+      - sangomall-dev
+  endpoints:
+    - port: http
+      path: /actuator/prometheus
+      interval: 15s
+
+
