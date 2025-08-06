@@ -1,5 +1,487 @@
 # 云原生微服务电商平台（Java转型云原生实战）
 
+# 云原生微服务电商平台实际架构图
+
+## 整体架构图
+
+```mermaid
+graph TB
+    subgraph "外部访问层"
+        A1[用户浏览器]
+        A2[移动端APP]
+        A3[第三方API]
+    end
+    
+    subgraph "安全防护层"
+        B[网安云<br/>接口与静态资源分离<br/>WAF/CDN]
+    end
+    
+    subgraph "API网关层"
+        C1[Opeinx<br/>OpenResty/Nginx]
+        C2[Apache APISIX<br/>API Gateway]
+        C3[图害制<br/>Image Processing]
+    end
+    
+    subgraph "微服务层"
+        D1[mall-gateway<br/>内部网关]
+        D2[mall-auth<br/>认证授权]
+        D3[mall-product<br/>商品服务]
+        D4[mall-user<br/>用户服务<br/>缓存]
+    end
+    
+    subgraph "中间件层"
+        E1[分布式ID<br/>Snowflake算法]
+        E2[消息队列<br/>RabbitMQ]
+        E3[数据库<br/>MySQL]
+        E4[Redis<br/>缓存]
+    end
+    
+    subgraph "日志监控层"
+        F[ELK Stack<br/>Elasticsearch<br/>Logstash<br/>Kibana]
+    end
+    
+    subgraph "中央服务管理"
+        G[中串服务局<br/>Central Service Bureau]
+    end
+    
+    %% 连接关系
+    A1 --> B
+    A2 --> B
+    A3 --> B
+    
+    B --> C1
+    B --> C2
+    B --> C3
+    
+    C1 <--> C2
+    C2 <--> C3
+    
+    C2 --> D1
+    C2 --> D2
+    C2 --> D3
+    C2 --> D4
+    
+    D1 --> E1
+    D2 --> E1
+    D3 --> E1
+    D4 --> E1
+    
+    D1 --> E2
+    D2 --> E2
+    D3 --> E2
+    D4 --> E2
+    
+    D1 --> E3
+    D2 --> E3
+    D3 --> E3
+    D4 --> E3
+    
+    D1 --> E4
+    D2 --> E4
+    D3 --> E4
+    D4 --> E4
+    
+    E3 --> F
+    E4 --> F
+    
+    D1 --> G
+    D2 --> G
+    D3 --> G
+    D4 --> G
+    F --> G
+```
+
+## 详细架构图
+
+```mermaid
+graph TB
+    subgraph "用户访问层"
+        A1[Web用户]
+        A2[移动用户]
+        A3[API调用方]
+    end
+    
+    subgraph "安全防护层"
+        B[网安云<br/>WAF防火墙<br/>DDoS防护<br/>SSL/TLS终止<br/>静态资源CDN]
+    end
+    
+    subgraph "负载均衡层"
+        C1[Opeinx<br/>OpenResty<br/>自定义逻辑处理<br/>请求预处理]
+        C2[Apache APISIX<br/>API网关<br/>路由转发<br/>认证授权<br/>限流熔断]
+        C3[图害制<br/>图片处理服务<br/>水印添加<br/>图片压缩<br/>内容审核]
+    end
+    
+    subgraph "业务微服务层"
+        D1[mall-gateway<br/>内部网关<br/>服务聚合<br/>协议转换]
+        D2[mall-auth<br/>用户认证<br/>权限管理<br/>Token验证]
+        D3[mall-product<br/>商品管理<br/>库存管理<br/>分类管理]
+        D4[mall-user<br/>用户管理<br/>会员服务<br/>缓存优化]
+    end
+    
+    subgraph "基础服务层"
+        E1[分布式ID生成<br/>Snowflake算法<br/>全局唯一ID]
+        E2[消息队列<br/>RabbitMQ<br/>异步通信<br/>解耦服务]
+        E3[关系数据库<br/>MySQL主从<br/>数据持久化]
+        E4[缓存服务<br/>Redis集群<br/>热点数据缓存]
+    end
+    
+    subgraph "监控运维层"
+        F[ELK日志栈<br/>Elasticsearch<br/>Logstash<br/>Kibana<br/>日志收集分析]
+    end
+    
+    subgraph "中央管理"
+        G[中串服务局<br/>服务注册发现<br/>配置管理<br/>监控告警<br/>运维管理]
+    end
+    
+    %% 连接关系
+    A1 --> B
+    A2 --> B
+    A3 --> B
+    
+    B --> C1
+    B --> C2
+    B --> C3
+    
+    C1 <--> C2
+    C2 <--> C3
+    
+    C2 --> D1
+    C2 --> D2
+    C2 --> D3
+    C2 --> D4
+    
+    D1 --> E1
+    D2 --> E1
+    D3 --> E1
+    D4 --> E1
+    
+    D1 --> E2
+    D2 --> E2
+    D3 --> E2
+    D4 --> E2
+    
+    D1 --> E3
+    D2 --> E3
+    D3 --> E3
+    D4 --> E3
+    
+    D1 --> E4
+    D2 --> E4
+    D3 --> E4
+    D4 --> E4
+    
+    E3 --> F
+    E4 --> F
+    
+    D1 --> G
+    D2 --> G
+    D3 --> G
+    D4 --> G
+    F --> G
+```
+
+## 数据流架构图
+
+```mermaid
+sequenceDiagram
+    participant User as 用户
+    participant WAF as 网安云WAF
+    participant Opeinx as Opeinx
+    participant APISIX as Apache APISIX
+    participant ImageProc as 图害制
+    participant Gateway as mall-gateway
+    participant Auth as mall-auth
+    participant Product as mall-product
+    participant UserService as mall-user
+    participant Snowflake as 分布式ID
+    participant RabbitMQ as 消息队列
+    participant MySQL as MySQL数据库
+    participant Redis as Redis缓存
+    participant ELK as ELK日志栈
+    participant Central as 中串服务局
+    
+    User->>WAF: HTTP请求
+    WAF->>WAF: 安全检查
+    WAF->>Opeinx: 转发请求
+    Opeinx->>Opeinx: 请求预处理
+    Opeinx->>APISIX: 路由转发
+    
+    alt 图片请求
+        APISIX->>ImageProc: 图片处理
+        ImageProc->>ImageProc: 水印/压缩
+        ImageProc-->>APISIX: 处理结果
+    end
+    
+    APISIX->>Gateway: API请求
+    Gateway->>Auth: 认证验证
+    Auth->>Redis: 查询Token
+    Redis-->>Auth: Token信息
+    Auth-->>Gateway: 认证结果
+    
+    Gateway->>Product: 商品查询
+    Product->>Redis: 查询缓存
+    alt 缓存命中
+        Redis-->>Product: 商品数据
+    else 缓存未命中
+        Product->>MySQL: 查询数据库
+        MySQL-->>Product: 商品数据
+        Product->>Redis: 更新缓存
+    end
+    Product-->>Gateway: 商品信息
+    
+    Gateway->>UserService: 用户信息
+    UserService->>Snowflake: 生成用户ID
+    Snowflake-->>UserService: 唯一ID
+    UserService->>RabbitMQ: 发送用户事件
+    UserService-->>Gateway: 用户信息
+    
+    Gateway-->>APISIX: 响应数据
+    APISIX-->>Opeinx: 响应转发
+    Opeinx-->>WAF: 响应数据
+    WAF-->>User: HTTP响应
+    
+    Product->>ELK: 记录日志
+    UserService->>ELK: 记录日志
+    Gateway->>ELK: 记录日志
+    
+    ELK->>Central: 上报监控数据
+    Central->>Central: 聚合分析
+```
+
+## 网络架构图
+
+```mermaid
+graph LR
+    subgraph "外部网络"
+        A[Internet]
+    end
+    
+    subgraph "安全防护层"
+        B[网安云WAF<br/>DDoS防护<br/>CC攻击防护]
+    end
+    
+    subgraph "网关层"
+        C1[Opeinx<br/>OpenResty<br/>端口: 80/443]
+        C2[Apache APISIX<br/>API网关<br/>端口: 9080]
+        C3[图害制<br/>图片处理<br/>端口: 8080]
+    end
+    
+    subgraph "微服务层"
+        D1[mall-gateway<br/>端口: 8072]
+        D2[mall-auth<br/>端口: 30000]
+        D3[mall-product<br/>端口: 8040]
+        D4[mall-user<br/>端口: 20300]
+    end
+    
+    subgraph "中间件层"
+        E1[Snowflake<br/>端口: 8080]
+        E2[RabbitMQ<br/>端口: 5672]
+        E3[MySQL<br/>端口: 3306]
+        E4[Redis<br/>端口: 6379]
+    end
+    
+    subgraph "监控层"
+        F[ELK Stack<br/>Elasticsearch: 9200<br/>Kibana: 5601]
+    end
+    
+    A --> B
+    B --> C1
+    B --> C2
+    B --> C3
+    
+    C1 <--> C2
+    C2 <--> C3
+    
+    C2 --> D1
+    C2 --> D2
+    C2 --> D3
+    C2 --> D4
+    
+    D1 --> E1
+    D2 --> E1
+    D3 --> E1
+    D4 --> E1
+    
+    D1 --> E2
+    D2 --> E2
+    D3 --> E2
+    D4 --> E2
+    
+    D1 --> E3
+    D2 --> E3
+    D3 --> E3
+    D4 --> E3
+    
+    D1 --> E4
+    D2 --> E4
+    D3 --> E4
+    D4 --> E4
+    
+    E3 --> F
+    E4 --> F
+```
+
+## 部署架构图
+
+```mermaid
+graph TB
+    subgraph "K8s节点1"
+        A1[Node1]
+        A2[网安云WAF Pod]
+        A3[Opeinx Pod]
+        A4[Apache APISIX Pod]
+    end
+    
+    subgraph "K8s节点2"
+        B1[Node2]
+        B2[mall-gateway Pod]
+        B3[mall-auth Pod]
+        B4[图害制 Pod]
+    end
+    
+    subgraph "K8s节点3"
+        C1[Node3]
+        C2[mall-product Pod]
+        C3[mall-user Pod]
+        C4[RabbitMQ Pod]
+    end
+    
+    subgraph "K8s节点4"
+        D1[Node4]
+        D2[MySQL Master Pod]
+        D3[MySQL Slave Pod]
+        D4[Redis Pod]
+    end
+    
+    subgraph "K8s节点5"
+        E1[Node5]
+        E2[Elasticsearch Pod]
+        E3[Logstash Pod]
+        E4[Kibana Pod]
+    end
+    
+    A2 --> A3
+    A3 --> A4
+    A4 --> B2
+    A4 --> B3
+    A4 --> B4
+    
+    B2 --> C2
+    B2 --> C3
+    B3 --> C2
+    B3 --> C3
+    
+    C2 --> D2
+    C3 --> D2
+    C4 --> D2
+    
+    B2 --> D4
+    C2 --> D4
+    C3 --> D4
+    
+    B2 --> C4
+    C2 --> C4
+    C3 --> C4
+    
+    D2 --> E2
+    D4 --> E2
+    C4 --> E2
+    
+    E2 --> E3
+    E3 --> E4
+```
+
+## 技术栈架构图
+
+```mermaid
+graph TB
+    subgraph "前端技术"
+        A1[Vue.js/React]
+        A2[移动端APP]
+        A3[第三方SDK]
+    end
+    
+    subgraph "网关技术"
+        B1[OpenResty<br/>Lua脚本]
+        B2[Apache APISIX<br/>动态路由]
+        B3[图片处理服务<br/>ImageMagick]
+    end
+    
+    subgraph "微服务技术"
+        C1[Spring Cloud Gateway]
+        C2[Spring Security]
+        C3[Spring Boot]
+        C4[MyBatis Plus]
+    end
+    
+    subgraph "中间件技术"
+        D1[Snowflake算法<br/>分布式ID]
+        D2[RabbitMQ<br/>AMQP协议]
+        D3[MySQL<br/>主从复制]
+        D4[Redis<br/>集群模式]
+    end
+    
+    subgraph "监控技术"
+        E1[Elasticsearch<br/>分布式搜索]
+        E2[Logstash<br/>日志收集]
+        E3[Kibana<br/>数据可视化]
+    end
+    
+    subgraph "容器技术"
+        F1[Docker<br/>容器化]
+        F2[Kubernetes<br/>编排调度]
+        F3[Helm<br/>包管理]
+    end
+    
+    A1 --> B1
+    A2 --> B1
+    A3 --> B1
+    
+    B1 --> B2
+    B2 --> B3
+    
+    B2 --> C1
+    B2 --> C2
+    B2 --> C3
+    B2 --> C4
+    
+    C1 --> D1
+    C2 --> D1
+    C3 --> D1
+    C4 --> D1
+    
+    C1 --> D2
+    C2 --> D2
+    C3 --> D2
+    C4 --> D2
+    
+    C1 --> D3
+    C2 --> D3
+    C3 --> D3
+    C4 --> D3
+    
+    C1 --> D4
+    C2 --> D4
+    C3 --> D4
+    C4 --> D4
+    
+    D3 --> E1
+    D4 --> E1
+    D2 --> E1
+    
+    E1 --> E2
+    E2 --> E3
+    
+    C1 --> F1
+    C2 --> F1
+    C3 --> F1
+    C4 --> F1
+    
+    F1 --> F2
+    F2 --> F3
+```
+
+
 > 基于Kubernetes的云原生架构改造项目，整合APISIX网关、Nginx动静分离、OpenELB负载均衡、Jenkins CI/CD、全链路监控体系，实现高可用、可观测、弹性伸缩的分布式电商系统。
 ![kubesphere-01.png](images%2Fkubesphere-01.png)
 ## 🌟 项目亮点
